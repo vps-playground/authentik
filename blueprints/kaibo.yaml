@@ -2,7 +2,7 @@
 # open (any signed-in Authentik user can reach it). Per platform ADR-0011
 # (single-application forward-auth mode).
 #
-# One hostname, one service: kaibo.3eee17bc.nip.io serves the web app, the
+# One hostname, one service: kaibo.bissig-grasso.de serves the web app, the
 # control API and the machine surfaces from a single container. The old
 # `kaibo-search` host is gone; its Provider and Application are declared
 # `absent` below so the worker deletes them. Drop those two entries once
@@ -55,7 +55,7 @@ entries:
         !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
       invalidation_flow:
         !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
-      external_host: https://kaibo.3eee17bc.nip.io
+      external_host: https://kaibo.bissig-grasso.de
       mode: forward_single
       client_id: kaibo-cloud
       signing_key:
@@ -70,7 +70,7 @@ entries:
       name: Kaibo
       provider:
         !Find [authentik_providers_proxy.proxyprovider, [name, kaibo]]
-      meta_launch_url: https://kaibo.3eee17bc.nip.io/app
+      meta_launch_url: https://kaibo.bissig-grasso.de/app
       meta_description: Your team's engineering doctrine, served to every agent.
       policy_engine_mode: any
 
